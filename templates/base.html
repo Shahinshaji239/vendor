@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Vendor Management System{% endblock %}</title>
+</head>
+<body>
+    <hr>
+    <b>Vendor Management System</b> |
+    {% if user.is_authenticated %}
+        Logged in as <b>{{ user.username }}</b> |
+        <a href="{% url 'products:list' %}">My Products</a> |
+        <a href="{% url 'products:add' %}">Add Product</a> |
+        <a href="{% url 'vendor:logout' %}">Logout</a>
+    {% else %}
+        <a href="{% url 'vendor:login' %}">Login</a> |
+        <a href="{% url 'vendor:register' %}">Register</a>
+    {% endif %}
+    <hr>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p><b>[{{ message.tags|upper }}]</b> {{ message }}</p>
+        {% endfor %}
+        <hr>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

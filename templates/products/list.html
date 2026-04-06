@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}My Products{% endblock %}
+{% block content %}
+<h2>My Products (Active)</h2>
+<a href="{% url 'products:add' %}">+ Add New Product</a>
+<hr>
+{% if products %}
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Added On</th>
+            <th>Actions</th>
+        </tr>
+        {% for product in products %}
+        <tr>
+            <td><a href="{% url 'products:detail' product.id %}">{{ product.name }}</a></td>
+            <td>{{ product.price }}</td>
+            <td>{{ product.stock }}</td>
+            <td>{{ product.created_at|date:"Y-m-d" }}</td>
+            <td>
+                <a href="{% url 'products:edit' product.id %}">Edit</a> |
+                <a href="{% url 'products:delete' product.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No active products found. <a href="{% url 'products:add' %}">Add your first product.</a></p>
+{% endif %}
+{% endblock %}

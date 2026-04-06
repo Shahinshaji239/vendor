@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<h2>{{ product.name }}</h2>
+<p><b>Price:</b> {{ product.price }}</p>
+<p><b>Stock:</b> {{ product.stock }}</p>
+<p><b>Status:</b> {% if product.is_active %}Active{% else %}Inactive{% endif %}</p>
+<p><b>Description:</b> {{ product.description }}</p>
+<p><b>Vendor:</b> {{ product.vendor.username }}</p>
+<p><b>Added On:</b> {{ product.created_at|date:"Y-m-d H:i" }}</p>
+<hr>
+<a href="{% url 'products:edit' product.id %}">Edit</a> |
+<a href="{% url 'products:delete' product.id %}">Delete</a> |
+<a href="{% url 'products:list' %}">Back to list</a>
+{% endblock %}
